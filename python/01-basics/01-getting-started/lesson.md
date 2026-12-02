@@ -14,7 +14,8 @@ Create a file called `hello.py` containing:
 print("Hello, world!")
 ```
 
-Run it from a terminal in the same folder:
+In VS Code, click **▶ Run Python File** in the top-right corner. Or run it
+from a terminal in the same folder:
 
 ```bash
 python hello.py
