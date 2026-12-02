@@ -2,10 +2,10 @@
 
 Learn how to code for free with courses written by AI models.
 
-Done: None 
-Currently in development: 
--Python
+## Courses
 
-In the future: 
--C and other types of C 
--Java
+| Course | Status |
+|--------|--------|
+| [Python](python/README.md) | In development (Unit 1 ready) |
+| C and other C-family languages | Planned |
+| Java | Planned |
