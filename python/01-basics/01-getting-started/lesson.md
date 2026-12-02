@@ -99,5 +99,5 @@ python check.py
 Keep going until every exercise says `PASS`.
 
 > **Why functions?** Your exercises are wrapped in `def ...:` so the checker
-> can test them. You'll learn how functions work in Lesson 06 — for now, just
+> can test them. You'll learn how functions work in Module 4 (Functions) — for now, just
 > write your code where it says `TODO`, indented the same way.

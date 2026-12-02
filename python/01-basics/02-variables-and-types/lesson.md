@@ -120,7 +120,7 @@ print(5 != 3)         # True    (!= means "not equal")
 print("a" == "a")     # True
 ```
 
-You'll use these heavily in Lesson 03 to make decisions.
+You'll use these heavily in Module 2 to make decisions.
 
 ## Exercises
 
