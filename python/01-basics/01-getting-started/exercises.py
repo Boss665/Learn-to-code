@@ -1,4 +1,4 @@
-"""Lesson 01 exercises.
+"""Lesson 01 mini practices.
 
 Replace each `pass  # TODO` with your own code.
 Run `python check.py` to see how you're doing.

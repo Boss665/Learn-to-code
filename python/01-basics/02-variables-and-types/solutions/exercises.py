@@ -1,4 +1,4 @@
-"""Lesson 02 solutions. Try the exercises yourself first!"""
+"""Lesson 02 mini practice solutions. Try the exercises yourself first!"""
 
 my_number = 25
 my_height = 1.75

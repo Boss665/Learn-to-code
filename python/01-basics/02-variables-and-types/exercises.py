@@ -1,4 +1,4 @@
-"""Lesson 02 exercises.
+"""Lesson 02 mini practices.
 
 Replace each `None` with your answer. Run `python check.py` to check.
 Where it says "use Python", write an expression (like 3 * 4), not the final number.

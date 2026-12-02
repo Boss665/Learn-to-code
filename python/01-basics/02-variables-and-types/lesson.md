@@ -59,6 +59,13 @@ print(type(True))     # <class 'bool'>
 | `%` | remainder | `7 % 2` | `1` |
 | `**` | power | `7 ** 2` | `49` |
 
+Long decimals can be tidied up with `round(number, digits)`:
+
+```python
+print(10 / 3)             # 3.3333333333333335
+print(round(10 / 3, 2))   # 3.33
+```
+
 ## Working with strings
 
 Join strings with `+`, repeat them with `*`:
@@ -120,13 +127,50 @@ print(5 != 3)         # True    (!= means "not equal")
 print("a" == "a")     # True
 ```
 
-You'll use these heavily in Module 2 to make decisions.
+You'll use these heavily in Unit 2 to make decisions.
 
-## Exercises
+## Practice
 
-Open `exercises.py`. This time you fill in **variables** instead of printing.
-Then run:
+### ✏️ Mini practices
+
+Open `exercises.py`. This time you fill in **variables** instead of printing:
+replace each `None` with your answer.
+
+### 🏋️ Larger practice: Tip calculator
+
+Open `practice.py` and write a program that helps a group split a restaurant bill.
+
+**Requirements**
+
+- [ ] Ask for three things, **in this order**, using `input()`:
+  1. the bill amount (it may have decimals, like `42.50`)
+  2. the tip percentage (like `15`)
+  3. the number of people
+- [ ] Print a `Tip:` line with the tip amount
+- [ ] Print a `Total:` line with the bill plus the tip
+- [ ] Print an `Each person pays:` line with the total split evenly
+- [ ] Use f-strings for the output lines
+
+**Example run** (the user typed `50`, `20` and `4`)
+
+```
+Bill amount: 50
+Tip percentage: 20
+Number of people: 4
+Tip: 10.0
+Total: 60.0
+Each person pays: 15.0
+```
+
+> **Hint:** a 20% tip on a bill is `bill * 20 / 100`.
+> Remember `input()` always gives you a string, so convert it first.
+
+### ✅ Check your work
 
 ```bash
 python check.py
 ```
+
+This checks your mini practices **and** your larger practice. Keep going until
+everything says `PASS`. Stuck? Answers are in the `solutions/` folder — but
+try first!

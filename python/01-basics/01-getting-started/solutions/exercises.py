@@ -1,4 +1,4 @@
-"""Lesson 01 solutions. Try the exercises yourself first!"""
+"""Lesson 01 mini practice solutions. Try the exercises yourself first!"""
 
 
 def exercise_1():

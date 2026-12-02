@@ -1,72 +1,50 @@
-"""Checks your answers in exercises.py.
+"""Checks your work for Lesson 01.
 
 Usage:
-    python check.py              # check your exercises
-    python check.py solutions    # check the reference solutions
+    python check.py               # check your work
+    python check.py --solutions   # check the reference solutions
 """
 
-import contextlib
-import importlib
-import io
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from checker import Checker, CheckError, number_after  # noqa: E402
+
+checker = Checker(__file__)
+
+checker.section("Mini practices")
+ex = checker.load("exercises")
+checker.check("Mini practice 1", lambda: checker.output_of(ex.exercise_1) == "Hello, world!",
+              "Expected exactly: Hello, world!")
+checker.check("Mini practice 2", lambda: checker.output_of(ex.exercise_2).strip() != "",
+              "Nothing was printed.")
+checker.check("Mini practice 3", lambda: checker.output_of(ex.exercise_3) == "42",
+              "Expected: 42")
+checker.check("Mini practice 4", lambda: checker.output_of(ex.exercise_4) == "Total: 10 apples",
+              "Expected: Total: 10 apples")
+checker.check("Mini practice 5", lambda: checker.output_of(ex.exercise_5) == "Python is fun",
+              "Expected: Python is fun")
+
+checker.section("Larger practice: Corner Shop receipt")
 
 
-def output_of(func):
-    """Run func and return everything it printed, without trailing newline."""
-    buffer = io.StringIO()
-    with contextlib.redirect_stdout(buffer):
-        func()
-    return buffer.getvalue().rstrip("\n")
+def lines():
+    printed = [line for line in checker.run("practice").splitlines() if line.strip()]
+    if not printed:
+        raise CheckError("practice.py didn't print anything yet.")
+    return printed
 
 
-def check_1(m):
-    return output_of(m.exercise_1) == "Hello, world!", 'Expected: Hello, world!'
+checker.check("First line is the shop name between === signs",
+              lambda: lines()[0].startswith("===") and lines()[0].endswith("==="),
+              "Your first line should look like: === CORNER SHOP ===")
+checker.check("Apples line is correct", lambda: number_after(checker.run("practice"), "Apples:") == 6)
+checker.check("Bread line is correct", lambda: number_after(checker.run("practice"), "Bread:") == 6)
+checker.check("Milk line is correct", lambda: number_after(checker.run("practice"), "Milk:") == 4)
+checker.check("Total line is correct", lambda: number_after(checker.run("practice"), "Total:") == 16)
+checker.check("Last line is a thank-you message",
+              lambda: "thank" in lines()[-1].lower(),
+              "End with a thank-you line, like: Thank you for shopping!")
 
-
-def check_2(m):
-    return output_of(m.exercise_2).strip() != "", "Nothing was printed."
-
-
-def check_3(m):
-    return output_of(m.exercise_3) == "42", "Expected: 42"
-
-
-def check_4(m):
-    return output_of(m.exercise_4) == "Total: 10 apples", "Expected: Total: 10 apples"
-
-
-def check_5(m):
-    return output_of(m.exercise_5) == "Python is fun", "Expected: Python is fun"
-
-
-CHECKS = [check_1, check_2, check_3, check_4, check_5]
-
-
-def main():
-    module_name = sys.argv[1] if len(sys.argv) > 1 else "exercises"
-    try:
-        module = importlib.import_module(module_name)
-    except SyntaxError as error:
-        print(f"Your file has a syntax error on line {error.lineno}: {error.msg}")
-        return 1
-
-    passed = 0
-    for number, check in enumerate(CHECKS, start=1):
-        try:
-            ok, hint = check(module)
-        except Exception as error:  # show beginners the error instead of a crash
-            ok, hint = False, f"Your code raised {type(error).__name__}: {error}"
-        if ok:
-            passed += 1
-            print(f"Exercise {number}: PASS")
-        else:
-            print(f"Exercise {number}: not yet — {hint}")
-
-    print(f"\n{passed}/{len(CHECKS)} passed.")
-    if passed == len(CHECKS):
-        print("Great work! On to the next lesson.")
-    return 0 if passed == len(CHECKS) else 1
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+sys.exit(checker.finish())

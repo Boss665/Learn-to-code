@@ -1,56 +1,56 @@
-"""Checks your answers in exercises.py.
+"""Checks your work for Lesson 02.
 
 Usage:
-    python check.py              # check your exercises
-    python check.py solutions    # check the reference solutions
+    python check.py               # check your work
+    python check.py --solutions   # check the reference solutions
 """
 
-import importlib
 import sys
+from pathlib import Path
 
-# (variable name, expected value, hint)
-CHECKS = [
-    ("my_number", 25, "Should be the int 25."),
-    ("my_height", 1.75, "Should be the float 1.75."),
-    ("my_text", "Learning Python", 'Should be the string "Learning Python".'),
-    ("is_learning", True, "Should be the boolean True (no quotes)."),
-    ("slices_each", 2, "Try whole-number division: //"),
-    ("slices_left", 2, "Try the remainder operator: %"),
-    ("full_name", "Grace Hopper", "Join with +, and don't forget the space."),
-    ("sentence", "Grace Hopper was born in 1906", 'Try f"{full_name} was born in ..."'),
-    ("total", 52, "Convert with int() before adding."),
-    ("is_bigger", True, "Use the > operator."),
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from checker import Checker, close_to, number_after  # noqa: E402
+
+checker = Checker(__file__)
+
+checker.section("Mini practices")
+ex = checker.load("exercises")
+checker.check_value("Mini practice 1", ex, "my_number", 25, "Should be the whole number 25.")
+checker.check_value("Mini practice 2", ex, "my_height", 1.75, "Should be the decimal number 1.75.")
+checker.check_value("Mini practice 3", ex, "my_text", "Learning Python",
+                    'Should be the string "Learning Python".')
+checker.check_value("Mini practice 4", ex, "is_learning", True, "Should be True (no quotes).")
+checker.check_value("Mini practice 5", ex, "slices_each", 2, "Try whole-number division: //")
+checker.check_value("Mini practice 6", ex, "slices_left", 2, "Try the remainder operator: %")
+checker.check_value("Mini practice 7", ex, "full_name", "Grace Hopper",
+                    "Join with +, and don't forget the space.")
+checker.check_value("Mini practice 8", ex, "sentence", "Grace Hopper was born in 1906",
+                    'Try f"{full_name} was born in ..."')
+checker.check_value("Mini practice 9", ex, "total", 52, "Convert with int() before adding.")
+checker.check_value("Mini practice 10", ex, "is_bigger", True, "Use the > operator.")
+
+checker.section("Larger practice: Tip calculator")
+
+# (bill, tip %, people) -> (tip, total, each)
+CASES = [
+    (("50", "20", "4"), (10, 60, 15)),
+    (("80.50", "15", "3"), (12.075, 92.575, 30.858)),
 ]
 
+for inputs, (tip, total, each) in CASES:
+    typed = ", ".join(inputs)
 
-def main():
-    module_name = sys.argv[1] if len(sys.argv) > 1 else "exercises"
-    try:
-        module = importlib.import_module(module_name)
-    except SyntaxError as error:
-        print(f"Your file has a syntax error on line {error.lineno}: {error.msg}")
-        return 1
-    except Exception as error:
-        print(f"Your file raised {type(error).__name__}: {error}")
-        return 1
+    def output(inputs=inputs):
+        return checker.run("practice", inputs)
 
-    passed = 0
-    for number, (name, expected, hint) in enumerate(CHECKS, start=1):
-        actual = getattr(module, name, None)
-        # type() check stops e.g. "25" (a str) or 25.0 (a float) passing for 25.
-        if type(actual) is type(expected) and actual == expected:
-            passed += 1
-            print(f"Exercise {number}: PASS")
-        elif actual is None:
-            print(f"Exercise {number}: not yet — `{name}` is still None.")
-        else:
-            print(f"Exercise {number}: not yet — `{name}` is {actual!r}. {hint}")
+    checker.check(f"Tip is right when the user types {typed}",
+                  lambda o=output, t=tip: close_to(number_after(o(), "Tip:"), t),
+                  f"Expected a tip of about {tip}.")
+    checker.check(f"Total is right when the user types {typed}",
+                  lambda o=output, t=total: close_to(number_after(o(), "Total:"), t),
+                  f"Expected a total of about {total}.")
+    checker.check(f"Each person's share is right when the user types {typed}",
+                  lambda o=output, e=each: close_to(number_after(o(), "Each person pays:"), e),
+                  f"Expected each person to pay about {each}.")
 
-    print(f"\n{passed}/{len(CHECKS)} passed.")
-    if passed == len(CHECKS):
-        print("Great work! On to the next lesson.")
-    return 0 if passed == len(CHECKS) else 1
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+sys.exit(checker.finish())

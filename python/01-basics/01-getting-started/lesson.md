@@ -87,17 +87,50 @@ SyntaxError: unterminated string literal
 
 This says: on line 1, a string was started but never closed (missing `"`).
 
-## Exercises
+## Practice
 
-Open `exercises.py`. Each exercise is a small function with a `TODO`.
-Replace the `TODO` line with your code, then run:
+### ✏️ Mini practices
+
+Open `exercises.py`. Each mini practice is a small function with a `TODO`.
+Replace the `TODO` line with your code.
+
+> **Why functions?** Your mini practices are wrapped in `def ...:` so the
+> checker can test them. You'll learn how functions work in Unit 4 — for now,
+> just write your code where it says `TODO`, indented the same way.
+
+### 🏋️ Larger practice: Corner Shop receipt
+
+Open `practice.py` and write a program that prints a receipt for this shopping trip:
+
+- 3 apples at 2 each
+- 2 loaves of bread at 3 each
+- 1 milk at 4
+
+**Requirements**
+
+- [ ] The first line is the shop's name between `===` signs, like `=== CORNER SHOP ===`
+- [ ] One line per item showing its cost, like `Apples: 6`
+- [ ] A `Total:` line showing the cost of everything
+- [ ] The last line is a thank-you message
+- [ ] Python does all the maths — write `3 * 2`, not `6`
+
+**Example output**
+
+```
+=== CORNER SHOP ===
+Apples: 6
+Bread: 6
+Milk: 4
+Total: 16
+Thank you for shopping!
+```
+
+### ✅ Check your work
 
 ```bash
 python check.py
 ```
 
-Keep going until every exercise says `PASS`.
-
-> **Why functions?** Your exercises are wrapped in `def ...:` so the checker
-> can test them. You'll learn how functions work in Module 4 (Functions) — for now, just
-> write your code where it says `TODO`, indented the same way.
+This checks your mini practices **and** your larger practice. Keep going until
+everything says `PASS`. Stuck? Answers are in the `solutions/` folder — but
+try first!
