@@ -38,13 +38,41 @@ Each lesson folder contains:
 ## Setup
 
 1. Install Python 3.10 or newer from [python.org](https://www.python.org/downloads/).
-2. Check it works by opening a terminal and running:
+   On Windows, tick **"Add python.exe to PATH"** in the installer.
+2. Download or clone this repository.
+3. Pick where you'll write and run your code: **VS Code** (recommended) or a
+   plain terminal.
+
+### Option A: VS Code (recommended)
+
+[Visual Studio Code](https://code.visualstudio.com/) is a free code editor that
+works on Windows, macOS and Linux.
+
+1. Install VS Code, open it, go to the **Extensions** view (the four-squares
+   icon on the left), search for **Python** and install the one by
+   **Microsoft**.
+2. Choose **File → Open Folder…** and open the lesson folder you're working on,
+   e.g. `python/01-basics/01-getting-started`.
+3. Open a file and click **▶ Run Python File** in the top-right corner.
+   The output appears in the **Terminal** panel at the bottom. If the program
+   asks a question with `input()`, click in that panel and type your answer.
+4. To check your work, open `check.py` and click **▶** in the same way.
+
+> **Tip:** if VS Code asks you to *select a Python interpreter*, pick the
+> version you installed in step 1.
+
+You can also use VS Code's built-in terminal (**Terminal → New Terminal**)
+and type commands like `python check.py` yourself.
+
+### Option B: A terminal
+
+1. Check Python works by opening a terminal and running:
    ```bash
    python --version
    ```
    (On macOS/Linux you may need `python3` instead of `python`.)
-3. Download or clone this repository, then `cd` into a lesson folder, e.g.
-   `cd python/01-basics/01-getting-started`.
+2. `cd` into a lesson folder, e.g. `cd python/01-basics/01-getting-started`.
+3. Run a file with `python practice.py`, and check your work with `python check.py`.
 
 ## Syllabus
 
