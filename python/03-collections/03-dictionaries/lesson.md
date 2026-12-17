@@ -18,7 +18,22 @@ print(len(ages))     # 3   (the number of pairs)
 ```
 
 Just like a real dictionary: you look up a word (the key) to find its meaning
-(the value).
+(the value). Or picture a two-column table, where you find a row by its key:
+
+```
+ages
+┌───────┬───────┐
+│  key  │ value │
+├───────┼───────┤
+│ "Ana" │  12   │
+│ "Ben" │  14   │
+│ "Cy"  │  11   │
+└───────┴───────┘
+```
+
+With a list, you'd have to remember that Ben was item number 1. With a
+dictionary, you just ask for `"Ben"`. Python finds it straight away, without
+searching through the other entries, even if there are millions of them.
 
 Keys are usually strings, but numbers and tuples work too. Values can be
 anything: numbers, strings, lists, even other dictionaries.
@@ -175,6 +190,210 @@ for book in books:
 
 Notice the single quotes inside the f-string: `book['title']`. Before
 Python 3.12, you couldn't reuse the f-string's own `"` inside the `{}`.
+
+## Worked example: a gradebook
+
+**The problem:** a teacher has some test scores for each student, and wants
+each student's average. New scores keep arriving, sometimes for new students.
+
+**Thinking it through:** we look things up by student name, so the gradebook is
+a dictionary with names as keys. Each student has **several** scores that will
+grow, so each value is a **list**.
+
+```python
+grades = {
+    "Ana": [82, 90, 77],
+    "Ben": [65, 70],
+    "Cy": [95],
+}
+
+for name, scores in grades.items():
+    average = sum(scores) / len(scores)
+    print(f"{name}: {average:.1f}")
+```
+
+```
+Ana: 83.0
+Ben: 67.5
+Cy: 95.0
+```
+
+Now a new score arrives. If the student is already in the gradebook, we add to
+their list. If not, we give them a new list with just this score in it:
+
+```python
+name = "Dee"
+score = 88
+
+if name in grades:
+    grades[name].append(score)
+else:
+    grades[name] = [score]
+
+print(grades["Dee"])    # [88]
+print(len(grades))      # 4
+```
+
+This *"add to it if it's there, create it if it isn't"* pattern is the same
+idea as the counting pattern above, and you'll use it a lot.
+
+## Common mistakes
+
+**Looking up a key that isn't there.** You get a `KeyError`. Check with `in`
+first, or use `.get()`.
+
+**Forgetting that keys are case-sensitive.** `"ana"` and `"Ana"` are different
+keys:
+
+```python
+ages = {"Ana": 12}
+print("ana" in ages)    # False
+print("Ana" in ages)    # True
+```
+
+When keys come from what the user types, clean them up (for example with
+`.strip().title()`) before you use them.
+
+**Expecting values from a plain loop.** `for x in ages:` gives you the
+**keys**. Use `.values()` for the values, or `.items()` for both.
+
+**Adding or removing keys while looping.** Python won't let a dictionary change
+size while you're looping over it:
+
+```python
+ages = {"Ana": 12, "Ben": 14, "Cy": 11}
+for name in ages:
+    if ages[name] < 12:
+        del ages[name]
+```
+
+```
+RuntimeError: dictionary changed size during iteration
+```
+
+Loop over a **copy of the keys** instead. `list(ages)` gives you a list of the
+keys, so the loop isn't affected when the dictionary changes:
+
+```python
+ages = {"Ana": 12, "Ben": 14, "Cy": 11}
+for name in list(ages):
+    if ages[name] < 12:
+        del ages[name]
+print(ages)    # {'Ana': 12, 'Ben': 14}
+```
+
+**Using a list as a key.** Keys can't be things that change, like lists. Use a
+tuple instead:
+
+```python
+seats = {}
+seats[(3, 4)] = "Ana"     # fine: row 3, seat 4
+seats[[3, 5]] = "Ben"
+```
+
+```
+TypeError: unhashable type: 'list'
+```
+
+("Unhashable" is Python's way of saying "this can change, so it can't be a
+key". The exact wording can vary slightly between Python versions.)
+
+## Check your understanding
+
+Work out the answer before you open it.
+
+**1.** What does this print?
+
+```python
+stock = {"apples": 3}
+stock["apples"] += 2
+stock["pears"] = 1
+print(stock)
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+{'apples': 5, 'pears': 1}
+```
+
+`+=` works on a value just like on a variable. `"pears"` wasn't there, so
+assigning to it adds it.
+
+</details>
+
+**2.** What does this print?
+
+```python
+data = {"a": 1, "a": 2}
+print(len(data))
+print(data["a"])
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+1
+2
+```
+
+Keys are unique, so the second `"a"` replaces the first.
+
+</details>
+
+**3.** What does this print?
+
+```python
+colours = {"sky": "blue", "grass": "green"}
+for thing in colours:
+    print(thing)
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+sky
+grass
+```
+
+Looping over a dictionary gives you the keys, in the order they were added.
+
+</details>
+
+**4.** What does this print?
+
+```python
+prices = {"tea": 2, "cake": 3}
+print(prices.get("coffee", "not on the menu"))
+print(sum(prices.values()))
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+not on the menu
+5
+```
+
+</details>
+
+## Summary
+
+- A dictionary stores **key: value** pairs: `{"Ana": 12, "Ben": 14}`.
+- Look up a value with `d[key]`. A missing key is a `KeyError`, so check with
+  `key in d` or use `d.get(key, default)`.
+- `d[key] = value` adds or changes a pair; `del d[key]` removes one.
+- Keys are unique and case-sensitive. Values can be anything, even lists.
+- A plain `for` loop gives you the keys. `.values()` gives the values, and
+  `.items()` gives `(key, value)` tuples to unpack.
+- Count things with `counts[x] = counts.get(x, 0) + 1`.
+- Don't add or remove keys while looping over a dictionary: loop over
+  `list(d)` instead.
+- Keys must be things that can't change, like strings, numbers or tuples.
 
 ## Practice
 

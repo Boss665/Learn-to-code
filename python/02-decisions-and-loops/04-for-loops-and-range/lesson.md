@@ -168,6 +168,290 @@ for row in range(1, 4):
 In Unit 3 you'll use `for` loops to go through **lists** of things, like a list
 of names or scores.
 
+## What a `for` loop really does
+
+There's no magic in a `for` loop. This:
+
+```python
+for letter in "cat":
+    print(letter.upper())
+```
+
+does exactly the same as writing out:
+
+```python
+letter = "c"
+print(letter.upper())
+letter = "a"
+print(letter.upper())
+letter = "t"
+print(letter.upper())
+```
+
+```
+C
+A
+T
+```
+
+Each time round, the loop puts the next item into the loop variable and runs
+the block once. The loop variable is a normal variable, so it still exists after
+the loop, holding the **last** item:
+
+```python
+for number in range(1, 4):
+    print(number)
+print("After the loop, number is", number)
+```
+
+```
+1
+2
+3
+After the loop, number is 3
+```
+
+## How many times will it loop?
+
+`range(start, stop)` gives you `stop - start` numbers. So `range(1, 10)` gives
+**9** numbers, 1 to 9, not 10. You can check with `len`:
+
+```python
+print(len(range(1, 10)))     # 9
+print(len(range(1, 11)))     # 10
+print(len(range(10)))        # 10
+```
+
+A handy rule: to count from `a` up to **and including** `b`, use
+`range(a, b + 1)`.
+
+## Inside the loop or after it?
+
+Indentation decides whether a line runs **every time round** or **once, after
+the loop**. These two programs differ by just four spaces:
+
+```python
+total = 0
+for number in range(1, 4):
+    total += number
+    # indented: this print is INSIDE the loop, so it runs every time round
+    print(total)
+```
+
+```
+1
+3
+6
+```
+
+```python
+total = 0
+for number in range(1, 4):
+    total += number
+# not indented: this print is AFTER the loop, so it runs once
+print(total)
+```
+
+```
+6
+```
+
+Ask yourself: *do I want to see this every time round, or only the final
+answer?*
+
+## Worked example: FizzBuzz
+
+FizzBuzz is a famous little puzzle that combines everything from this unit.
+
+**The problem:** for the numbers 1 to 15, print `Fizz` for multiples of 3,
+`Buzz` for multiples of 5, and `FizzBuzz` for multiples of **both**. Print every
+other number as it is.
+
+**Step 1: the loop.** "For the numbers 1 to 15" means a `for` loop over
+`range(1, 16)`, because the stop number isn't included.
+
+**Step 2: the decision.** Each number gets exactly **one** of four outputs, so
+that's an `if` / `elif` / `elif` / `else` chain.
+
+**Step 3: the order.** 15 is a multiple of 3 **and** of 5. If we checked
+"multiple of 3" first, 15 would print `Fizz`, and the `elif`s would be skipped.
+So the most specific check, "both", has to go first.
+
+```python
+for number in range(1, 16):
+    if number % 3 == 0 and number % 5 == 0:
+        print("FizzBuzz")
+    elif number % 3 == 0:
+        print("Fizz")
+    elif number % 5 == 0:
+        print("Buzz")
+    else:
+        print(number)
+```
+
+```
+1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz
+```
+
+**Step 4: check it.** Look at the tricky numbers: 3 (Fizz), 5 (Buzz), 15
+(FizzBuzz), and a plain one like 7. They're all right.
+
+## Common mistakes
+
+**Forgetting that `range` starts at 0.** `range(5)` gives 0, 1, 2, 3, 4. If you
+want 1 to 5, use `range(1, 6)`.
+
+**Looping over a number instead of a range.** A number isn't a collection of
+things, so you can't loop over it:
+
+```python
+for i in 10:
+    print(i)
+```
+
+```
+TypeError: 'int' object is not iterable
+```
+
+("Iterable" means "something you can loop over".) Fix it with `range(10)`.
+
+**Using the whole thing instead of the loop variable.** Inside the loop, the
+current item is in the **loop variable**, not the original string:
+
+```python
+word = "hey"
+for letter in word:
+    # BUG: this prints the whole word each time, not the letter
+    print(word)
+```
+
+```
+hey
+hey
+hey
+```
+
+Use `print(letter)` instead.
+
+**Resetting a counter inside the loop.** Just like with `while`, set your
+total or counter to 0 **before** the loop, not inside it.
+
+## Check your understanding
+
+Work out the answer before you open it.
+
+**1.** What does this print?
+
+```python
+for i in range(2, 9, 3):
+    print(i)
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+2
+5
+8
+```
+
+Start at 2, go up in steps of 3, and stop **before** 9.
+
+</details>
+
+**2.** What does this print?
+
+```python
+count = 0
+for letter in "Mississippi":
+    if letter == "s":
+        count += 1
+print(count)
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+4
+```
+
+</details>
+
+**3.** What does this print?
+
+```python
+result = ""
+for number in range(3):
+    result += str(number)
+print(result)
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+012
+```
+
+`range(3)` is 0, 1, 2. Each one is turned into a string and added on the end.
+
+</details>
+
+**4.** What does this print? How many stars in total?
+
+```python
+for row in range(3):
+    for column in range(4):
+        print("*", end="")
+    print()
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+****
+****
+****
+```
+
+12 stars: the inner loop prints 4 stars, and the outer loop runs it 3 times.
+The empty `print()` ends each row.
+
+</details>
+
+## Summary
+
+- `for item in something:` runs the block once for each item, putting the item
+  in the loop variable each time.
+- A string is a sequence of characters, so you can loop over it.
+- `range(stop)`, `range(start, stop)` and `range(start, stop, step)` make
+  sequences of numbers. They stop **before** `stop`.
+- `range(a, b + 1)` counts from `a` to `b` inclusive.
+- Indentation decides whether a line is inside the loop (runs every time) or
+  after it (runs once).
+- `.isupper()`, `.islower()`, `.isdigit()` and `.isalpha()` tell you what kind
+  of character you have.
+- `break` and `continue` work in `for` loops too.
+- Use `for` when you're going through every item of something; use `while`
+  when you're waiting for something to happen.
+
 ## Practice
 
 ### ✏️ Mini practices

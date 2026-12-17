@@ -58,7 +58,16 @@ is just the string `"Sunday"`, which Python treats as true (see
 Each side of `or` must be a complete comparison:
 
 ```python
+day = "Tuesday"
+
 if day == "Saturday" or day == "Sunday":   # correct
+    print("It's the weekend!")
+else:
+    print("It's a weekday.")
+```
+
+```
+It's a weekday.
 ```
 
 ## `not`: flip it
@@ -180,6 +189,266 @@ if has_ticket:
 if has_ticket and age >= 12:
     print("Enjoy the film!")
 ```
+
+## Step by step: working out a combined condition
+
+When a condition looks complicated, work it out the way Python does: replace
+each comparison with `True` or `False`, then simplify, starting inside the
+brackets.
+
+A theme park ride has this rule: *you must be at least 120 cm tall, **and**
+either be 8 or older **or** have an adult with you.*
+
+```python
+height = 125
+age = 7
+with_adult = True
+
+if height >= 120 and (age >= 8 or with_adult):
+    print("You can ride!")
+else:
+    print("Sorry, not this time.")
+```
+
+```
+You can ride!
+```
+
+Here's how Python gets there:
+
+```
+height >= 120 and (age >= 8 or with_adult)
+True          and (False    or True)
+True          and True
+True
+```
+
+Now change `with_adult` to `False`:
+
+```
+height >= 120 and (age >= 8 or with_adult)
+True          and (False    or False)
+True          and False
+False
+```
+
+So it prints `Sorry, not this time.` Doing this on paper is the best way to
+find out why a condition isn't doing what you expected.
+
+## Python stops as soon as it knows the answer
+
+Python works out `and` and `or` from **left to right**, and stops as soon as
+the answer is certain:
+
+- `False and ...` must be `False`, whatever comes next, so Python doesn't even
+  look at the right-hand side.
+- `True or ...` must be `True`, so again the right-hand side is skipped.
+
+This is called **short-circuiting**, and it's useful for guarding against
+errors. An empty string has no first character, so `name[0]` would crash. Put
+a check on the left to protect it:
+
+```python
+name = ""
+
+if len(name) > 0 and name[0] == "A":
+    print("Your name starts with A.")
+else:
+    print("Your name doesn't start with A.")
+```
+
+```
+Your name doesn't start with A.
+```
+
+Because `len(name) > 0` is `False`, Python never tries `name[0]`. Swap the two
+sides, and it crashes:
+
+```python
+name = ""
+
+if name[0] == "A" and len(name) > 0:
+    print("Your name starts with A.")
+```
+
+```
+IndexError: string index out of range
+```
+
+## Flipping a whole condition
+
+Sometimes it's easier to say what you **don't** want. These two lines ask the
+same question, "is this age outside the teenage years?":
+
+```python
+age = 25
+print(not (13 <= age <= 19))    # True
+print(age < 13 or age > 19)     # True
+```
+
+Notice that when you flip a condition, `and` becomes `or` (and the other way
+round), and each comparison flips too:
+
+| Condition | Flipped |
+|-----------|---------|
+| `age >= 13 and age <= 19` | `age < 13 or age > 19` |
+| `is_raining or is_cold` | `not is_raining and not is_cold` |
+
+Use whichever version reads more naturally.
+
+## Common mistakes
+
+**Each side of `or` needs a full comparison.** You saw this above:
+`if day == "Saturday" or "Sunday":` is always true. It's the most common
+`or` bug of all, so check for it first.
+
+**Using `and` when you mean `or`.** No number can be both less than 1 **and**
+more than 100, so this condition can never be true:
+
+```python
+guess = 150
+
+if guess < 1 and guess > 100:     # BUG: should be or
+    print("Out of range!")
+else:
+    print("That's fine.")
+```
+
+```
+That's fine.
+```
+
+A quick test: read the condition aloud. *"If the guess is less than 1 and more
+than 100"* is clearly impossible. Use `or`.
+
+**Forgetting brackets.** Without brackets, `and` is worked out before `or`,
+which may not be what you meant:
+
+```python
+is_member = False
+age = 10
+with_adult = True
+
+if is_member and age >= 18 or with_adult:     # BUG: needs brackets
+    print("Come in!")
+else:
+    print("Members only.")
+```
+
+```
+Come in!
+```
+
+Python read it as `(is_member and age >= 18) or with_adult`, so anyone with an
+adult got in, member or not. The rule was meant to be
+`is_member and (age >= 18 or with_adult)`.
+
+**Forgetting that text is truthy.** Any non-empty string counts as `True`,
+even `"no"` or `"False"`:
+
+```python
+answer = "no"
+
+if answer:
+    print("This runs, because answer isn't empty!")
+```
+
+```
+This runs, because answer isn't empty!
+```
+
+To check what the user actually said, compare it: `if answer == "yes":`.
+
+## Check your understanding
+
+Work out the answer before you open it.
+
+**1.** What does this print?
+
+```python
+x = 7
+print(x > 5 or x < 0)
+print(x > 5 and x < 0)
+print(not x > 5)
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+True
+False
+False
+```
+
+`x > 5` is `True` and `x < 0` is `False`. With `or`, one `True` is enough.
+With `and`, both must be `True`. And `not True` is `False`.
+
+</details>
+
+**2.** What does this print?
+
+```python
+has_key = False
+knows_code = True
+door_open = has_key or knows_code
+print(door_open)
+print(not door_open)
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+True
+False
+```
+
+</details>
+
+**3.** What's wrong with this line, and how would you fix it?
+
+```python
+colour = "green"
+if colour == "red" or "blue":
+    print("That's red or blue.")
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+That's red or blue.
+```
+
+It prints even though the colour is green, because `"blue"` on its own counts
+as `True`. Fix: `if colour == "red" or colour == "blue":`
+
+</details>
+
+**4.** For which ages is `age < 13 or age > 19` **False**?
+
+<details>
+<summary>Answer</summary>
+
+For 13, 14, 15, 16, 17, 18 and 19: exactly the teenage years. For those ages,
+both sides of the `or` are `False`.
+
+</details>
+
+## Summary
+
+- `a and b` is `True` only if **both** are true.
+- `a or b` is `True` if **at least one** is true.
+- `not a` flips `True` and `False`.
+- Each side of `and` / `or` must be a complete condition:
+  `day == "Sat" or day == "Sun"`, not `day == "Sat" or "Sun"`.
+- Python works out `not`, then `and`, then `or`. Use brackets to make your
+  meaning clear.
+- Python stops as soon as it knows the answer (short-circuiting), so you can
+  put a safety check on the left of an `and`.
+- Empty strings and `0` count as `False`; other values count as `True`.
+- `0 <= x <= 100` checks a range in one go.
 
 ## Practice
 
