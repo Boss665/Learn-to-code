@@ -49,6 +49,47 @@ print(word[::-1])  # nohtyP  (a step of -1 walks backwards)
 Strings can't be changed in place. Slicing (and every method below) gives you
 a **new** string; the original stays the same.
 
+### How long is a slice?
+
+A slice `word[start:stop]` has `stop - start` characters, so `word[2:5]` is
+3 characters long. That's why `stop` isn't included: `word[:3]` is exactly the
+first 3 characters, and `word[3:]` is everything after them, with no overlap:
+
+```python
+word = "Python"
+print(word[:3] + word[3:])    # Python
+```
+
+Unlike indexing, slicing never crashes. If you go past the end, you just get
+whatever is there:
+
+```python
+word = "Python"
+print(word[2:100])    # thon
+print(word[10:20])    # (an empty string, so nothing shows)
+```
+
+### You can't change a character
+
+Because strings can't be changed, you can't replace one character in place:
+
+```python
+word = "Python"
+word[0] = "J"
+```
+
+```
+TypeError: 'str' object does not support item assignment
+```
+
+Instead, build a **new** string from the parts you want, and store it:
+
+```python
+word = "Python"
+word = "J" + word[1:]
+print(word)    # Jython
+```
+
 ## String methods
 
 A **method** is a function that belongs to a value. You call it with a dot:
@@ -146,6 +187,218 @@ print(f"Hello from {city}!")
 ```
 
 If the user types `   new YORK  `, this prints `Hello from New York!`.
+
+## Worked example: an email address from a name
+
+**The problem:** a company makes email addresses like
+`ada.lovelace@example.com` from people's names. Turn a name, typed however the
+person likes, into their email address.
+
+**Step 1: break it into small steps.** Clean the name up, split it into the
+first and last name, then glue them together in the right pattern.
+
+**Step 2: clean up.** Remove the spaces at the ends, and make it lower case:
+
+```python
+name = "  Ada Lovelace "
+clean = name.strip().lower()
+print(clean)    # ada lovelace
+```
+
+**Step 3: find where to split.** The first and last names are separated by a
+space, and `.find()` tells us its index:
+
+```python
+space = clean.find(" ")
+print(space)    # 3
+```
+
+**Step 4: slice out each part.** The first name is everything **before** the
+space. The last name starts one character **after** it (we don't want the space
+itself):
+
+```python
+first = clean[:space]
+last = clean[space + 1:]
+print(first)    # ada
+print(last)     # lovelace
+```
+
+**Step 5: put it together** with an f-string:
+
+```python
+email = f"{first}.{last}@example.com"
+print(email)    # ada.lovelace@example.com
+```
+
+That's five small steps, each easy to check with a `print`. When you're stuck
+on a problem, breaking it down like this almost always helps.
+
+There's often more than one way to do something. Here's a shorter version
+that swaps the space for a dot with `.replace()`:
+
+```python
+name = "  Ada Lovelace "
+email = name.strip().lower().replace(" ", ".") + "@example.com"
+print(email)    # ada.lovelace@example.com
+```
+
+Both work. The first one is longer, but it gives you `first` and `last` as
+separate variables, which is handy if you need them for something else.
+
+## Common mistakes
+
+**Forgetting to store the result.** String methods give you a **new** string;
+they don't change the old one. On its own line, the result is thrown away:
+
+```python
+name = "ada"
+name.upper()       # makes "ADA", then throws it away
+print(name)        # ada
+```
+
+Store it: `name = name.upper()`.
+
+**Getting a method name's capitals wrong.** Method names are lower case, and
+Python is case-sensitive:
+
+```python
+name = "ada"
+print(name.Upper())
+```
+
+```
+AttributeError: 'str' object has no attribute 'Upper'. Did you mean: 'upper'?
+```
+
+**Forgetting the `()`.** `name.upper` without brackets doesn't run the method.
+Printing it shows something like `<built-in method upper of str object at
+0x...>` instead of the text you wanted. Add the brackets: `name.upper()`.
+
+**Forgetting the `f` in an f-string.** Without the `f`, the curly brackets are
+just printed as they are:
+
+```python
+name = "Ada"
+print("Hello, {name}!")     # Hello, {name}!
+print(f"Hello, {name}!")    # Hello, Ada!
+```
+
+**Indexing past the end, or into an empty string.** An empty string has no
+first character, so `[0]` crashes. This can happen if the user just presses
+Enter when `input()` asks them something:
+
+```python
+name = ""
+print(name[0])
+```
+
+```
+IndexError: string index out of range
+```
+
+In Unit 2 you'll learn how to check for this before it happens.
+
+## Check your understanding
+
+Work out the answer before you open it.
+
+**1.** What does this print?
+
+```python
+word = "banana"
+print(word[1:4])
+print(word[-2:])
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+ana
+na
+```
+
+`[1:4]` is indexes 1, 2 and 3 (stopping before 4). `[-2:]` is the last two
+characters.
+
+</details>
+
+**2.** What does this print?
+
+```python
+s = "Hi"
+s.upper()
+print(s)
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+Hi
+```
+
+`s.upper()` made a new string, `"HI"`, but it wasn't stored anywhere, so `s`
+didn't change.
+
+</details>
+
+**3.** What does this print?
+
+```python
+print("ab" * 3 + "!")
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+ababab!
+```
+
+`*` happens before `+`, so `"ab"` is repeated 3 times first, then `"!"` is
+added.
+
+</details>
+
+**4.** What do these print?
+
+```python
+print(f"{2 / 3:.2f}")
+print(f"[{'ok':>5}]")
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+0.67
+[   ok]
+```
+
+`:.2f` rounds to 2 decimal places. `:>5` right-aligns the text in a space
+5 characters wide, so `ok` gets 3 spaces in front.
+
+</details>
+
+## Summary
+
+- Each character in a string has an **index**, starting at 0. Negative indexes
+  count from the end: `word[-1]` is the last character.
+- `word[start:stop]` slices out part of a string. `stop` isn't included, so the
+  slice is `stop - start` characters long. `word[::-1]` reverses it.
+- Strings can't be changed: methods and slices give you a **new** string, so
+  store the result.
+- Useful methods: `.strip()`, `.upper()`, `.lower()`, `.title()`,
+  `.replace()`, `.count()`, `.find()`, `.startswith()`, `.endswith()`.
+- `"cat" in text` checks whether some text appears inside another string.
+- `\n` is a new line, `\t` is a tab, and triple quotes make multi-line strings.
+- Format specs in f-strings: `{price:.2f}` (decimal places), `{big:,}`
+  (thousands separators), `{text:<10}`, `{text:>10}` and `{text:^10}`
+  (alignment).
+- Clean user input straight away: `input(...).strip()`.
+- Break a big problem into small steps, and check each one with `print`.
 
 ## Practice
 
