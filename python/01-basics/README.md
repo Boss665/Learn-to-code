@@ -16,4 +16,4 @@ format text.
 
 Work through the lessons in order, then finish the unit with the project.
 
-**Next:** Unit 2: Making Decisions and Loops (coming soon)
+**Next:** [Unit 2: Making Decisions and Loops](../02-decisions-and-loops/README.md)

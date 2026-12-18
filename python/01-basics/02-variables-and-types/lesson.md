@@ -20,6 +20,22 @@ score = score + 5   # take the old score, add 5, store it back
 print(score)        # 15
 ```
 
+`score = score + 5` looks impossible in maths, but remember that `=` means
+"gets". Python always works out the **right-hand side first**, using the value
+`score` has right now, and only then stores the answer:
+
+1. Work out `score + 5`. `score` is currently 10, so that's `10 + 5`, which is 15.
+2. Store 15 in `score`. The old 10 is forgotten.
+
+It helps to picture a variable as a **label** stuck on a value. Assigning again
+moves the label to a new value:
+
+```
+score = 10          score ──► 10
+
+score = score + 5   score ──► 15     (10 is no longer labelled)
+```
+
 ### Naming rules
 
 - Letters, digits and `_` only, and it can't start with a digit: `total_2` ✅, `2total` ❌
@@ -64,6 +80,31 @@ Long decimals can be tidied up with `round(number, digits)`:
 ```python
 print(10 / 3)             # 3.3333333333333335
 print(round(10 / 3, 2))   # 3.33
+```
+
+### Decimals aren't always exact
+
+Computers store decimal numbers in binary (ones and zeros), and some decimals,
+like 0.1, can't be stored exactly. Usually you won't notice, but sometimes a
+tiny error shows up:
+
+```python
+print(0.1 + 0.2)              # 0.30000000000000004
+print(round(0.1 + 0.2, 2))    # 0.3
+```
+
+This isn't a bug in your code, and it isn't special to Python: almost every
+programming language does the same. When you show a decimal to a person, round
+it or format it (you'll learn neat formatting in Lesson 03).
+
+### `int()` chops, `round()` rounds
+
+Turning a decimal into a whole number with `int()` simply chops off everything
+after the point. It doesn't round:
+
+```python
+print(int(3.9))      # 3
+print(round(3.9))    # 4
 ```
 
 ## Working with strings
@@ -128,6 +169,225 @@ print("a" == "a")     # True
 ```
 
 You'll use these heavily in Unit 2 to make decisions.
+
+## Worked example: a temperature converter
+
+Let's plan and build a small program that uses everything in this lesson.
+
+**The problem:** convert a temperature from Celsius to Fahrenheit. The formula
+is: multiply by 9, divide by 5, then add 32.
+
+**Step 1: inputs, working, output.** Most small programs follow this pattern:
+
+| Part | For this program |
+|------|------------------|
+| **Input:** what does it need? | a temperature in °C |
+| **Working:** what does it work out? | `celsius * 9 / 5 + 32` |
+| **Output:** what does it show? | the temperature in °F |
+
+**Step 2: get the working right first, with a fixed value.** Typing the same
+input every time you run your program gets boring, so start with a variable:
+
+```python
+celsius = 25
+fahrenheit = celsius * 9 / 5 + 32
+print(f"{celsius}°C is {fahrenheit}°F")
+```
+
+```
+25°C is 77.0°F
+```
+
+(It's `77.0`, not `77`, because `/` always gives a `float`.)
+
+**Step 3: check it against answers you already know.** Water freezes at 0°C,
+which is 32°F, and boils at 100°C, which is 212°F. Change `celsius` to each of
+those and check the program agrees. A strange fact makes a good test, too:
+-40°C is also -40°F.
+
+**Step 4: swap in `input()`.** Now that the maths works, ask the user instead.
+Remember that `input()` gives a string, so convert it. Use `float()` rather than
+`int()`, so that decimals like `36.6` work too:
+
+```python
+celsius = float(input("Temperature in °C: "))
+fahrenheit = celsius * 9 / 5 + 32
+print(f"{celsius}°C is {fahrenheit}°F")
+```
+
+```
+Temperature in °C: 100
+100.0°C is 212.0°F
+```
+
+Try typing `36.6`. You'll get `97.88000000000001°F`: that's the "decimals
+aren't always exact" problem from earlier! Rounding fixes it: use
+`round(fahrenheit, 1)` in the f-string to get `97.9`.
+
+Building it in small steps like this (get one part working, test it, then add
+the next) is how experienced programmers work too.
+
+## Common mistakes
+
+**A typo in a variable name.** Python only knows the exact names you've
+created. It will often suggest the one you meant:
+
+```python
+total = 5
+print(totl)
+```
+
+```
+NameError: name 'totl' is not defined. Did you mean: 'total'?
+```
+
+**Quotes around a variable name.** Quotes mean "this exact text", so this
+prints the word `name`, not the value inside the variable:
+
+```python
+name = "Sam"
+print("name")    # name
+print(name)      # Sam
+```
+
+**Adding text and a number.** You saw this above: `"Age: " + 12` is a
+`TypeError`. Convert with `str()`, or use an f-string.
+
+**Using `int()` on text with a decimal point.** `int()` only understands whole
+numbers written as text:
+
+```python
+print(int("3.5"))
+```
+
+```
+ValueError: invalid literal for int() with base 10: '3.5'
+```
+
+Use `float("3.5")` instead. (If you really want a whole number, you can do
+`int(float("3.5"))`, which gives `3`.)
+
+**A name that starts with a digit.** Names can contain digits, but not at the
+start:
+
+```python
+2total = 5
+```
+
+```
+SyntaxError: invalid decimal literal
+```
+
+**Writing the assignment backwards.** The name goes on the **left** of `=`:
+
+```python
+5 = x
+```
+
+```
+SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
+```
+
+## Check your understanding
+
+Work out the answer before you open it.
+
+**1.** What does this print?
+
+```python
+x = 5
+x = x * 2
+x = x - 3
+print(x)
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+7
+```
+
+`x` goes 5 → 10 → 7. Each line uses the value `x` has at that moment.
+
+</details>
+
+**2.** What do these print?
+
+```python
+print(7 // 2)
+print(7 % 2)
+print(7 / 2)
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+3
+1
+3.5
+```
+
+7 divided by 2 is 3 whole times (`//`) with 1 left over (`%`), or 3.5
+exactly (`/`).
+
+</details>
+
+**3.** What does this print?
+
+```python
+a = "5"
+b = "3"
+print(a + b)
+print(int(a) + int(b))
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+53
+8
+```
+
+`a` and `b` are strings, so `+` joins them. Convert them to numbers first if
+you want to add them up.
+
+</details>
+
+**4.** What does this print?
+
+```python
+print(type(10 / 5))
+```
+
+<details>
+<summary>Answer</summary>
+
+```
+<class 'float'>
+```
+
+`10 / 5` is `2.0`: `/` always gives a `float`, even when the answer is whole.
+
+</details>
+
+## Summary
+
+- A **variable** is a name for a value: `price = 3`. Read `=` as "gets".
+- Python works out the right-hand side first, so `score = score + 5` adds 5
+  to the old score.
+- The main types are `int` (whole numbers), `float` (decimals), `str` (text)
+  and `bool` (`True` / `False`). Check with `type()`.
+- Maths: `+ - * /`, plus `//` (whole-number divide), `%` (remainder) and `**`
+  (power). `/` always gives a `float`.
+- Decimals aren't always exact, so round them when you show them.
+- Convert between types with `int()`, `float()` and `str()`. `int()` chops off
+  decimals; `round()` rounds.
+- `input()` always gives a string: convert it before doing maths.
+- f-strings build text from values: `f"I have {count} {item}"`.
+- Comparisons like `==` and `>` give `True` or `False`.
 
 ## Practice
 

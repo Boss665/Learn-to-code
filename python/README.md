@@ -16,6 +16,8 @@ python/
 │   ├── 02-variables-and-types/
 │   ├── 03-working-with-strings/
 │   └── project-mad-libs/           ← the unit project
+├── 02-decisions-and-loops/
+├── 03-collections/
 └── ...
 ```
 
@@ -54,19 +56,19 @@ Each lesson folder contains:
 3. ✅ [Working with strings: indexing, slicing, methods, formatting](01-basics/03-working-with-strings/lesson.md)
 - 🛠 [Project: Mad Libs story generator](01-basics/project-mad-libs/README.md)
 
-### Unit 2: Making Decisions and Loops — Planned
-1. `if`, `elif`, `else`
-2. Combining conditions: `and`, `or`, `not`
-3. `while` loops
-4. `for` loops and `range`
-- 🛠 Project: number guessing game
+### [Unit 2: Making Decisions and Loops](02-decisions-and-loops/README.md) — ✅ Ready
+1. ✅ [`if`, `elif`, `else`](02-decisions-and-loops/01-if-elif-else/lesson.md)
+2. ✅ [Combining conditions: `and`, `or`, `not`](02-decisions-and-loops/02-combining-conditions/lesson.md)
+3. ✅ [`while` loops](02-decisions-and-loops/03-while-loops/lesson.md)
+4. ✅ [`for` loops and `range`](02-decisions-and-loops/04-for-loops-and-range/lesson.md)
+- 🛠 [Project: number guessing game](02-decisions-and-loops/project-guessing-game/README.md)
 
-### Unit 3: Collections — Planned
-1. Lists
-2. Tuples
-3. Dictionaries
-4. Sets
-- 🛠 Project: to-do list manager
+### [Unit 3: Collections](03-collections/README.md) — ✅ Ready
+1. ✅ [Lists](03-collections/01-lists/lesson.md)
+2. ✅ [Tuples](03-collections/02-tuples/lesson.md)
+3. ✅ [Dictionaries](03-collections/03-dictionaries/lesson.md)
+4. ✅ [Sets](03-collections/04-sets/lesson.md)
+- 🛠 [Project: to-do list manager](03-collections/project-todo-list/README.md)
 
 ### Unit 4: Functions — Planned
 1. Defining and calling functions
