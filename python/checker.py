@@ -153,5 +153,20 @@ def number_after(text, label):
     return float(match.group(1).replace(",", ""))
 
 
+def has_line(text, expected):
+    """True if some line of text is exactly expected, ignoring spaces at the
+    ends. The line may start with an input() prompt, because a prompt and the
+    next thing printed share a line:
+
+    has_line("Name: Total: 5\\nBye", "Total: 5") -> True
+    has_line("Total: 50", "Total: 5")             -> False
+    """
+    for line in text.splitlines():
+        line = line.strip()
+        if line == expected or line.endswith(" " + expected):
+            return True
+    return False
+
+
 def close_to(actual, expected, tolerance=0.01):
     return abs(actual - expected) <= tolerance
